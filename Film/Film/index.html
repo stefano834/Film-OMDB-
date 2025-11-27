@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>CineLoop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>CineLoop</h1>
+        <form id="search-form">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Cerca un film (es. Matrix)..."
+                value="batman"
+                required
+            >
+            <button type="submit">Cerca</button>
+        </form>
+    </header>
+
+    <main class="app-main">
+        <section class="results-section">
+            <h2>Risultati</h2>
+
+            <div id="results" class="results-grid">
+                <!-- Qui compariranno i film trovati -->
+            </div>
+
+            <!-- Messaggio risultati centrato -->
+            <p id="message" class="message"></p>
+
+            <!-- PAGINAZIONE -->
+            <div id="pagination" class="pagination" hidden>
+                <button id="prev-page" type="button">&laquo; Precedente</button>
+                <span id="page-info">Pagina 1 di 1</span>
+                <button id="next-page" type="button">Successiva &raquo;</button>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <h2>Dettagli film</h2>
+            <div id="details" class="details-card">
+                <p>Seleziona un film dall'elenco per vedere i dettagli.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <small>Demo OMDb API – key: 6799e296</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    

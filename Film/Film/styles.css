@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    padding: 1rem 2rem;
+    background: #1a1a1a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+    border-bottom: 1px solid #660000;
+}
+
+.app-header h1 {
+    font-size: 1.6rem;
+    color: #FF3300;
+}
+
+#search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#search-input {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid #660000;
+    background: #1a1a1a;
+    color: #f5f5f5;
+    min-width: 220px;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: #FF3300;
+    box-shadow: 0 0 0 1px #FF3300;
+}
+
+#search-form button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: none;
+    cursor: pointer;
+    background: #FF3300;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+#search-form button:hover {
+    background: #cc2900;
+}
+
+.app-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 2fr 1.5fr;
+    gap: 1rem;
+    padding: 1rem 2rem 2rem;
+}
+
+.results-section, .details-section {
+    background: #0a0a0a;
+}
+
+.results-section h2,
+.details-section h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    color: #FF3300;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+}
+
+.movie-card {
+    background: #1a1a1a;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #660000;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-2px);
+    border-color: #FF3300;
+    box-shadow: 0 6px 18px rgba(255, 51, 0, 0.35);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    background: #2a2a2a;
+}
+
+.movie-card-body {
+    padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.movie-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.movie-year {
+    font-size: 0.8rem;
+    color: #bbbbbb;
+}
+
+.details-section {
+    border-left: 1px solid #660000;
+    padding-left: 1rem;
+}
+
+.details-card {
+    background: #1a1a1a;
+    border-radius: 0.75rem;
+    border: 1px solid #660000;
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.details-poster {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+    background: #2a2a2a;
+}
+
+.details-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+    color: #FF3300;
+}
+
+.details-meta {
+    font-size: 0.9rem;
+    color: #bbbbbb;
+    margin-bottom: 0.75rem;
+}
+
+.details-plot {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+    color: #e0e0e0;
+}
+
+.details-extra {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+}
+
+.details-extra p {
+    margin-bottom: 0.25rem;
+}
+
+.app-footer {
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    color: #bbbbbb;
+    border-top: 1px solid #660000;
+    background: #1a1a1a;
+}
+
+@media (max-width: 768px) {
+    .app-main {
+        grid-template-columns: 1fr;
+    }
+
+    .details-section {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .details-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .details-poster {
+        width: 150px;
+        height: 225px;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.pagination {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.pagination button {
+    padding: 0.3rem 0.8rem;
+    border-radius: 0.375rem;
+    border: 1px solid #660000;
+    background: #1a1a1a;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: #FF3300;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#page-info {
+    font-size: 0.85rem;
+    color: #bbbbbb;
+}
+
+/* Messaggio spostato in fondo */
+.message {
+    text-align: center;
+    color: #FF3300;
+    font-size: 1rem;
+    margin: 1rem 0;
+}
